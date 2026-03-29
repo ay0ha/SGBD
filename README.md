@@ -3,6 +3,7 @@ SGBD en Java avec architecture en couches (gestion du disque, mémoire tampon et
 
 Ce SGBD implémente les couches fondamentales d'un moteur de base de données, allant de la gestion physique des fichiers sur le disque jusqu'à un interpréteur de commandes interactif de type SQL, en passant par la gestion de la mémoire cache et le traitement des requêtes via des opérateurs d'algèbre relationnelle.
 
+
 Fonctionnalités principales--------------------------------------------------------------------------------------------------------------------------------
 
 - Allocation, lecture et écriture de pages de données sur le disque via un DiskManager.
@@ -47,22 +48,43 @@ bm_buffercount : Nombre de pages maintenues simultanément en mémoire vive (RAM
 
 bm_policy : Algorithme de remplacement des pages en mémoire (LRU ou MRU).
 
-Commandes supportées---------------------------------------------------------------------------------------------------------------------------------------
 
-CREATE TABLECrée une nouvelle table avec son schéma (types supportés : INT, FLOAT, CHAR(x), VARCHAR(x)).CREATE TABLE table1 (id:INT, nom:VARCHAR(20))DROP TABLESupprime une table et ses données.
+Commandes supportées-----------------------------------------------------------------------------------------------------------------------------------
 
-DROP TABLE table1DESCRIBE TABLESAffiche le schéma de toutes les tables existantes.
+CREATE TABLE
+Crée une nouvelle table avec son schéma (types supportés : INT, FLOAT, CHAR(x), VARCHAR(x)).
+Exemple : CREATE TABLE table1 (id:INT, nom:VARCHAR(20))
 
-DESCRIBE TABLEAffiche le schéma d'une table spécifique.
+DROP TABLE 
+Supprime une table et ses données.
+Exemple : DROP TABLE table1
 
-INSERT INTO Insère un nouvel enregistrement dans une table.INSERT INTO table1 VALUES (1, "Alice")
+DESCRIBE TABLES
+Affiche le schéma de toutes les tables existantes.
 
-APPEND INTOInsère massivement des enregistrements depuis un fichier externe ligne par ligne.APPEND INTO table1 ALLRECORDS (data.csv)
+DESCRIBE TABLE
+Affiche le schéma d'une table spécifique.
+Exemple : DESCRIBE TABLE table1
 
-SELECTRécupère des données avec projection et conditions optionnelles.SELECT id, nom FROM table1 WHERE id > 0
+INSERT INTO
+Insère un nouvel enregistrement dans une table.
+Exemple : INSERT INTO table1 VALUES (1, "Alice")
 
-UPDATEMet à jour des colonnes selon une condition.UPDATE table1 SET nom="Bob" WHERE id=1
+APPEND INTO
+Insère massivement des enregistrements depuis un fichier externe ligne par ligne.
+Exemple : APPEND INTO table1 ALLRECORDS (data.csv)
 
-DELETESupprime des enregistrements selon une condition.DELETE FROM table1 WHERE id=1
+SELECT
+Récupère des données avec conditions optionnelles.
+Exemple : SELECT id, nom FROM table1 WHERE id > 0
 
-EXITSauvegarde l'état du catalogue, vide la mémoire tampon et arrête le SGBD.EXIT
+UPDATE
+Met à jour des colonnes selon une condition.
+Exemple : UPDATE table1 SET nom="Bob" WHERE id=1
+
+DELETE
+Supprime des enregistrements selon une condition.
+Exemple : DELETE FROM table1 WHERE id=1
+
+EXIT
+Sauvegarde l'état du catalogue, vide la mémoire tampon et arrête le SGBD.
